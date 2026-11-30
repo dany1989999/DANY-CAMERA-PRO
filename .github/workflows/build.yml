@@ -1,0 +1,25 @@
+name: Build IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: xcodebuild -project DANYCamera.xcodeproj -scheme DANYCamera -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - run: |
+          mkdir -p dist/Payload
+          cp -R build/Build/Products/Release-iphoneos/DANYCamera.app dist/Payload/
+          cd dist
+          zip -qr DANY_CAMERA_PRO_V1.1.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DANY_CAMERA_PRO_IPA
+          path: dist/DANY_CAMERA_PRO_V1.1.ipa
+          if-no-files-found: error
