@@ -1,0 +1,23 @@
+name: DANYCamera
+options:
+  deploymentTarget:
+    iOS: '18.0'
+targets:
+  DANYCamera:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dany.camera.pro
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: DANY Camera PRO
+        INFOPLIST_KEY_NSCameraUsageDescription: Chụp ảnh bằng camera.
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Thu âm khi quay video.
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: Lưu ảnh vào thư viện.
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        TARGETED_DEVICE_FAMILY: '1'
+        SWIFT_VERSION: '5.0'
+        MARKETING_VERSION: '1.1'
+        CURRENT_PROJECT_VERSION: '2'

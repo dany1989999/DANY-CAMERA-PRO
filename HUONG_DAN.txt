@@ -1,0 +1,20 @@
+DANY CAMERA PRO V1.1 — BẢN MÃ NGUỒN THỬ NGHIỆM
+Chưa biên dịch hoặc kiểm thử trên iPhone. Không phải IPA.
+
+TẠO IPA TỪ WINDOWS
+1. Giải nén ZIP. Cài Git for Windows: https://git-scm.com/download/win
+2. Tạo repository rỗng trên https://github.com/new (public nếu muốn dùng runner tiêu chuẩn miễn phí; private có hạn mức tùy gói). Không chọn thêm README.
+3. Mở Git Bash tại thư mục đã giải nén chứa project.yml, chạy:
+   git init -b main
+   git add .
+   git commit -m "DANY Camera V1.1"
+   git remote add origin https://github.com/TEN_TAI_KHOAN/TEN_REPO.git
+   git push -u origin main
+   Nếu Git yêu cầu, đặt user.name và user.email rồi commit lại. Đăng nhập GitHub qua cửa sổ xác thực của Git.
+4. Trong repository, chọn Actions > Build IPA > Run workflow nếu chưa tự chạy. Khi build thành công, tải artifact DANY_CAMERA_PRO_IPA ở cuối trang run, giải nén lấy IPA.
+5. Cài Sideloadly từ https://sideloadly.io/ trên Windows. Cắm iPhone, chọn Trust, chọn IPA, nhập Apple ID và Start để ký/cài. Bật Developer Mode trong Cài đặt > Quyền riêng tư & Bảo mật nếu được yêu cầu; tin cậy tài khoản nhà phát triển trong VPN & Quản lý thiết bị nếu cần. Apple ID miễn phí thường phải ký lại sau 7 ngày.
+
+CHỨC NĂNG: camera sau, chụp chất lượng cao, tăng nét, khử nhiễu Core Image, preset màu, nội suy Lanczos tới khoảng 48 MP, lưu gốc và ảnh xử lý vào Photos. Không dùng mạng khi chụp.
+GIỚI HẠN: không có AI thật, RAW, retouch da theo vùng, 96/192 MP, điều khiển ISO hoặc firmware. Màu Sony chỉ mô phỏng. Chưa kiểm tra Xcode và thiết bị; workflow có thể cần sửa nếu build lỗi. 48 MP có thể tiêu tốn RAM; thử 12 MP nếu app bị thoát. Không tăng chi tiết quang học thật.
+
+V1.1: chờ máy ổn định dựa trên Core Motion (tối đa 2 giây, sau đó vẫn chụp); quay Full HD với chống rung AVFoundation tự động/mạnh/tắt tùy camera; chỉ quay khi app hoạt động; làm mềm toàn ảnh, không phải retouch AI. OIS do iOS quản lý. Chưa có RAW, 96 MP, ISO thủ công hay đa ngôn ngữ. Đã kiểm tra cú pháp Swift, chưa kiểm tra kiểu dữ liệu bằng iOS SDK hoặc thiết bị.
